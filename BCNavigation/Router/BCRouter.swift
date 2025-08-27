@@ -59,6 +59,24 @@ public class BCRouter: ObservableObject {
     }
     
     public func navigateBack(to route: BCRoute) {
-        
+        guard let index = routePath.lastIndex(of: route) else { return }
+
+        // Remove all routes above the target route
+        let routesToRemove = routePath.count - (index + 1)
+
+        for _ in 0..<routesToRemove {
+            guard let topRoute = routePath.last else { break }
+            switch topRoute.presentationMode {
+            case .push:
+                if !path.isEmpty {
+                    path.removeLast()
+                }
+            case .sheet:
+                sheet = nil
+            case .fullScreenCover:
+                fullScreenCover = nil
+            }
+            routePath.removeLast()
+        }
     }
 }
