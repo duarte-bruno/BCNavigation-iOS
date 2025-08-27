@@ -65,6 +65,16 @@
 		75BF9DFF2E5F7C9200E6350A /* BCNavigationSampleUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BCNavigationSampleUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		75BF9E172E5F7DDE00E6350A /* Exceptions for "BCNavigationSample" folder in "BCNavigationSample" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 75BF9DE82E5F7C9000E6350A /* BCNavigationSample */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		75BF9DCF2E5F7C6000E6350A /* BCNavigation */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
@@ -78,6 +88,9 @@
 		};
 		75BF9DEA2E5F7C9000E6350A /* BCNavigationSample */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				75BF9E172E5F7DDE00E6350A /* Exceptions for "BCNavigationSample" folder in "BCNavigationSample" target */,
+			);
 			path = BCNavigationSample;
 			sourceTree = "<group>";
 		};
@@ -682,6 +695,7 @@
 				DEVELOPMENT_TEAM = PYW5CB95DJ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BCNavigationSample/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -710,6 +724,7 @@
 				DEVELOPMENT_TEAM = PYW5CB95DJ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BCNavigationSample/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
