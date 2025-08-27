@@ -33,7 +33,7 @@ public class BCRouter: ObservableObject {
         routePath.append(route)
     }
     
-    func navigateBack() {
+    public func navigateBack() {
         guard let topRoute = routePath.last else { return }
 
         switch topRoute.presentationMode {
@@ -49,7 +49,7 @@ public class BCRouter: ObservableObject {
         routePath.removeLast()
     }
     
-    func navigateToRoot() {
+    public func navigateToRoot() {
         sheet = nil
         fullScreenCover = nil
         if routePath.count > 1 {
