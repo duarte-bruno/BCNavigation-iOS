@@ -1,7 +1,7 @@
 import Foundation
 
 /// BCRoute defines a route to a specific feature or screen of the application
-public struct BCRoute: Hashable {
+public struct BCRoute: Hashable, Identifiable {
     
     // MARK: - Init
     
@@ -35,6 +35,10 @@ public struct BCRoute: Hashable {
     
     // MARK: - Properties
     
+    /// Defines de route ID
+    public var id: Int {
+        self.hashValue
+    }
     /// Defines the feature to route
     public var feature: String
     /// Defines the screen inside this route feature

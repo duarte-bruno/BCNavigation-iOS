@@ -1,13 +1,19 @@
 import SwiftUI
 import Combine
 
-public class BCRouter: ObservableObject {
+open class BCRouter: ObservableObject {
     
     // MARK: - Init
     
-    public required init() {
+    /// Initialize the router for your application
+    /// - Parameters:
+    ///   - firstRoute: First route to show on the application initialization (Make sure this route exists or it might couse a crash)
+    ///   - notFoundRoute: Route to be presented if a route is not found (Make sure this route exists or it might couse a crash)
+    public required init(firstRoute: BCRoute, notFoundRoute: BCRoute) {
         self.path = NavigationPath()
         self.routePath = []
+        self.firstRoute = firstRoute
+        self.notFoundRoute = notFoundRoute
     }
     
     // MARK: - Properties
@@ -17,8 +23,15 @@ public class BCRouter: ObservableObject {
     @Published public var fullScreenCover: BCRoute?
     
     public var routePath: [BCRoute]
+    public var firstRoute: BCRoute
+    public var notFoundRoute: BCRoute
     
     // MARK: - Methods
+    
+    public func start() -> AnyView {
+        routePath = [firstRoute]
+        return buildView(for: firstRoute)
+    }
     
     public func navigate(to route: BCRoute) {
         switch route.presentationMode {
@@ -78,5 +91,19 @@ public class BCRouter: ObservableObject {
             }
             routePath.removeLast()
         }
+    }
+    
+    public func buildView(for route: BCRoute) -> AnyView {
+        let view: AnyView
+        
+        if let newView = BCRouteBuilder.shared.build(for: route) {
+            view = newView
+        } else if let newView = BCRouteBuilder.shared.build(for: notFoundRoute) {
+            view = newView
+        } else {
+            fatalError("Cant build view for route: \(route)")                
+        }
+        
+        return view
     }
 }
