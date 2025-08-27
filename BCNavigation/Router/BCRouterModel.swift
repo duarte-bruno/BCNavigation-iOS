@@ -26,14 +26,21 @@ public struct BCRoute: Hashable {
         }
     }
     
+    /// Convenience initializer for non-url creation.
+    public init(feature: String, screen: String? = nil, params: [String: Any]? = nil) {
+        self.feature = feature
+        self.screen = screen
+        self.params = params
+    }
+    
     // MARK: - Properties
     
     /// Defines the feature to route
-    var feature: String
+    public var feature: String
     /// Defines the screen inside this route feature
-    var screen: String? = nil
+    public var screen: String? = nil
     /// Defines the params used to build the feature or screen
-    var params: [String: Any]? = nil
+    public var params: [String: Any]? = nil
     
     /// Defines the presentation mode using the "presentationMode" key from params (default value is .push).
     var presentationMode: BCRoutePresentationMode {
