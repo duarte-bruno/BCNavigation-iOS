@@ -1,7 +1,7 @@
 import Foundation
 
 /// BCRoute defines a route to a specific feature or screen of the application
-public struct BCRoute: Hashable, Identifiable {
+public class BCRoute: Hashable, Identifiable {
     
     // MARK: - Init
     
