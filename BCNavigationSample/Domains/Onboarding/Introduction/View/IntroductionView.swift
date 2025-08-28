@@ -1,7 +1,3 @@
-//
-//  IntroductionView.swift
-//
-
 import SwiftUI
 
 struct IntroductionView<ViewModel: IntroductionViewModelProtocol>: View {
