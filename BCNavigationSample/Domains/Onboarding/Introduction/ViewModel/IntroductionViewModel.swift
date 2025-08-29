@@ -3,7 +3,7 @@ import Combine
 
 @MainActor
 protocol IntroductionViewModelProtocol: ObservableObject {
-    var events: PassthroughSubject<IntroductionEvent, Never> { get }
+    var callback: ((IntroductionEvent) -> Void)? { get set }
     
     var title: String { get }
     
@@ -13,20 +13,16 @@ protocol IntroductionViewModelProtocol: ObservableObject {
 final class IntroductionViewModel: IntroductionViewModelProtocol {
 
     // MARK: - Init
-    
-    init() {
-        self.events = PassthroughSubject<IntroductionEvent, Never>()
-    }
 
     // MARK: - Properties
 
-    let events: PassthroughSubject<IntroductionEvent, Never>
+    var callback: ((IntroductionEvent) -> Void)?
     @Published var title: String = "App Introduction View"
 
     // MARK: - Methods
     
     func handleCallToAction() {
         print("Introduction call to action sent")
-        events.send(.callToAction)
+        callback?(.callToAction)
     }
 }

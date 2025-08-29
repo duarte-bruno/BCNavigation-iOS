@@ -6,6 +6,8 @@ import SwiftUI
 struct BCNavigationSampleApp: App {
     var body: some Scene {
         WindowGroup {
+            
+            
             ContentView()
         }
     }
